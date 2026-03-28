@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   
+    <div class="container">
+         <h1>casio</h1>
+        <input  class="result" id="calc" type="text" readonly><br>
+        <div class="numbers">
+            
+            <button onclick="operation('9')">9</button>
+            <button onclick="operation('8')">8</button>
+            <button onclick="operation('7')">7</button>
+            <button  class="operations" onclick="operation('/')">/</button>
+
+            <button onclick="operation('6')">6</button>
+            <button onclick="operation('5')">5</button>
+            <button onclick="operation('4')">4</button>
+            <button class="operations" onclick="operation('*')">*</button>
+
+            <button onclick="operation('3')" >3</button>
+            <button onclick="operation('2')" >2</button>
+            <button onclick="operation('1')">1</button>
+            <button  class="operations" onclick="operation('-')">-</button>
+
+            <button class="clear" onclick="clearoperation()">c</button>
+            <button onclick="operation('0')">0</button>
+            <button onclick="result()">=</button>
+            <button class="operations" onclick="operation('+')">+</button> 
+            
+        </div>
+
+    </div>
+    <script>
+       function operation(value)
+       {
+        document.getElementById("calc").value += value;
+       }
+        function result()
+        {
+            let answer;
+           answer = eval(document.getElementById("calc") .value);
+            document.getElementById("calc").value = answer;
+
+        }
+        function clearoperation()
+        {
+            document.getElementById("calc").value = "";
+
+        }
+    </script>
+</body>
+</html>
